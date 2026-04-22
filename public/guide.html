@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn sử dụng - QR Attendance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        .section h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        .step {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #ffc107;
+            margin: 15px 0;
+        }
+        .important {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .demo-accounts {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #2196F3;
+        }
+        .demo-accounts code {
+            background: white;
+            color: #1976D2;
+        }
+        .image-placeholder {
+            background: #e0e0e0;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 15px 0;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Hướng Dẫn Sử Dụng Hệ Thống Điểm Danh QR Code</h1>
+
+        <!-- PHẦN 1: GIẢNG VIÊN -->
+        <div class="section">
+            <h2>👨‍🏫 PHẦN 1: DÀNH CHO GIẢNG VIÊN</h2>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Đăng nhập hệ thống</strong>
+                <p>Truy cập <code>http://localhost:5000</code> và đăng nhập với tài khoản giảng viên:</p>
+                <ul>
+                    <li>Username: <code>teacher1</code></li>
+                    <li>Password: <code>teacher123</code></li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Vào menu "Lớp học"</strong>
+                <p>Xem danh sách các lớp học đang giảng dạy. Hiện có sẵn 2 lớp:</p>
+                <ul>
+                    <li>Lập trình Web (CS301) - 5 sinh viên</li>
+                    <li>Cơ sở dữ liệu (CS302) - 5 sinh viên</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Tạo mã QR điểm danh</strong>
+                <p>Click nút <strong>"📱 Tạo QR"</strong> tại lớp học cần điểm danh</p>
+                <p>Điền thông tin buổi học:</p>
+                <ul>
+                    <li><strong>Tên buổi học:</strong> VD: "Buổi 1 - Giới thiệu môn học"</li>
+                    <li><strong>Thời gian bắt đầu:</strong> (chọn thời gian hiện tại hoặc sắp tới)</li>
+                    <li><strong>Thời gian kết thúc:</strong> (chọn 2-3 giờ sau)</li>
+                    <li><strong>Địa điểm:</strong> VD: "Phòng A101"</li>
+                    <li><strong>Vị trí GPS:</strong> (tùy chọn - bật nếu muốn kiểm tra vị trí sinh viên)</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Hiển thị mã QR cho sinh viên</strong>
+                <div class="important note">
+                    <strong>⚠️ QUAN TRỌNG:</strong>
+                    <ul>
+                        <li>Sau khi tạo QR, mã QR sẽ hiển thị trong modal</li>
+                        <li>Để mã QR này hiển thị trên màn hình máy tính/máy chiếu</li>
+                        <li>Hoặc click <strong>"📥 Tải xuống"</strong> để lưu và chiếu lên màn hình</li>
+                        <li><strong>SINH VIÊN SẼ DÙNG ĐIỆN THOẠI ĐỂ QUÉT MÃ QR NÀY</strong></li>
+                    </ul>
+                </div>
+                <div class="image-placeholder">
+                    [Hình ảnh mã QR sẽ hiển thị ở đây]<br>
+                    Mã QR này để sinh viên quét bằng điện thoại
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Theo dõi điểm danh realtime</strong>
+                <p>Khi sinh viên quét mã, danh sách điểm danh sẽ tự động cập nhật với thông tin:</p>
+                <ul>
+                    <li>Tên sinh viên</li>
+                    <li>Thời gian check-in</li>
+                    <li>Trạng thái: Có mặt / Đi muộn / Vắng</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PHẦN 2: SINH VIÊN -->
+        <div class="section">
+            <h2>👨‍🎓 PHẦN 2: DÀNH CHO SINH VIÊN</h2>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Đăng nhập hệ thống</strong>
+                <p>Mở trình duyệt trên <strong>điện thoại hoặc máy tính</strong> và truy cập:</p>
+                <p><code>http://localhost:5000</code> (nếu cùng mạng với máy chủ)</p>
+                <p>Đăng nhập với tài khoản sinh viên:</p>
+                <ul>
+                    <li>Username: <code>student1</code> đến <code>student10</code></li>
+                    <li>Password: <code>student123</code></li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Vào menu "Lớp học"</strong>
+                <p>Xem danh sách các lớp học đã đăng ký</p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Click "📷 Điểm danh"</strong>
+                <p>Tại lớp học cần điểm danh, click nút <strong>"📷 Điểm danh"</strong></p>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Quét mã QR của giảng viên</strong>
+                <div class="important note">
+                    <strong>⚠️ CÁCH THỨC HOẠT ĐỘNG:</strong>
+                    <ol>
+                        <li>Modal "Quét mã QR điểm danh" sẽ hiển thị</li>
+                        <li>Click <strong>"📷 Bắt đầu quét"</strong></li>
+                        <li>Cho phép trình duyệt truy cập camera</li>
+                        <li><strong>Hướng camera vào mã QR mà giảng viên đang hiển thị</strong></li>
+                        <li>Hệ thống tự động quét và xác nhận điểm danh</li>
+                    </ol>
+                </div>
+                <div class="image-placeholder">
+                    [Camera sẽ bật lên và quét mã QR từ màn hình giảng viên]
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Nhận kết quả</strong>
+                <p>Sau khi quét thành công, hệ thống sẽ hiển thị:</p>
+                <ul>
+                    <li>✅ Điểm danh thành công!</li>
+                    <li>Trạng thái: <strong>Có mặt</strong> (nếu đúng giờ) hoặc <strong>Đi muộn</strong> (nếu quá 15 phút)</li>
+                    <li>Thời gian check-in</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- QUY TRÌNH HOẠT ĐỘNG -->
+        <div class="section">
+            <h2>🔄 QUY TRÌNH HOẠT ĐỘNG</h2>
+            
+            <div class="step">
+                <strong>Bước 1:</strong> Giảng viên tạo mã QR trên máy tính và hiển thị lên màn hình/máy chiếu
+            </div>
+            
+            <div class="step">
+                <strong>Bước 2:</strong> Sinh viên mở app trên điện thoại, vào "Lớp học" → "Điểm danh"
+            </div>
+            
+            <div class="step">
+                <strong>Bước 3:</strong> Sinh viên bật camera và quét mã QR từ màn hình giảng viên
+            </div>
+            
+            <div class="step">
+                <strong>Bước 4:</strong> Hệ thống tự động:
+                <ul>
+                    <li>Kiểm tra thời gian (có đúng giờ học không?)</li>
+                    <li>Kiểm tra vị trí GPS (nếu được bật)</li>
+                    <li>Lưu thông tin điểm danh</li>
+                    <li>Cập nhật realtime cho giảng viên</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TÀI KHOẢN DEMO -->
+        <div class="demo-accounts">
+            <h3>🔑 Tài khoản Demo</h3>
+            <p><strong>Giảng viên:</strong></p>
+            <ul>
+                <li>Username: <code>teacher1</code> | Password: <code>teacher123</code></li>
+            </ul>
+            <p><strong>Sinh viên:</strong></p>
+            <ul>
+                <li>Student 1-5: Thuộc lớp "Lập trình Web" (CS301)</li>
+                <li>Student 6-10: Thuộc lớp "Cơ sở dữ liệu" (CS302)</li>
+                <li>Username: <code>student1, student2, ..., student10</code></li>
+                <li>Password: <code>student123</code> (giống nhau cho tất cả)</li>
+            </ul>
+        </div>
+
+        <!-- LƯU Ý -->
+        <div class="note">
+            <h3>📌 Lưu ý quan trọng:</h3>
+            <ul>
+                <li><strong>Giảng viên</strong> dùng nút <strong>"📱 Tạo QR"</strong> để tạo và hiển thị mã QR</li>
+                <li><strong>Sinh viên</strong> dùng nút <strong>"📷 Điểm danh"</strong> để quét mã QR đó</li>
+                <li>Sinh viên cần ở trong phạm vi thời gian điểm danh (từ giờ bắt đầu đến giờ kết thúc)</li>
+                <li>Quá 15 phút sau giờ bắt đầu = "Đi muộn"</li>
+                <li>Sau giờ kết thúc = Không thể điểm danh</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="http://localhost:5000" class="btn">🚀 Bắt đầu sử dụng</a>
+            <a href="http://localhost:5000/test.html" class="btn" style="background: #2196F3;">🔧 Test API</a>
+        </div>
+    </div>
+</body>
+</html>

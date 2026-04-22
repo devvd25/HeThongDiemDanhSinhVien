@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Attendance System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>🎓 Hệ Thống Điểm Danh QR Code</h1>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <input type="text" id="username" placeholder="Tên đăng nhập" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="password" placeholder="Mật khẩu" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                        <p class="text-center">
+                            Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>📝 Đăng Ký Tài Khoản</h1>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <input type="text" id="regFullName" placeholder="Họ và tên" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="regUsername" placeholder="Tên đăng nhập" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="regEmail" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="regPassword" placeholder="Mật khẩu" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="regRole" required>
+                                <option value="">Chọn vai trò</option>
+                                <option value="student">Sinh viên</option>
+                                <option value="teacher">Giảng viên</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="studentIdGroup" style="display: none;">
+                            <input type="text" id="regStudentId" placeholder="Mã sinh viên">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Đăng ký</button>
+                        <p class="text-center">
+                            Đã có tài khoản? <a href="#" id="showLogin">Đăng nhập</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">🎓 QR Attendance</div>
+                <div class="nav-menu">
+                    <span id="userInfo"></span>
+                    <button class="btn btn-danger btn-sm" id="logoutBtn">Đăng xuất</button>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="sidebar">
+                    <ul class="menu">
+                        <li><a href="#" data-page="dashboard" class="active">📊 Dashboard</a></li>
+                        <li><a href="#" data-page="classes">📚 Lớp học</a></li>
+                        <li><a href="#" data-page="attendance">✅ Điểm danh</a></li>
+                        <li><a href="#" data-page="reports">📈 Báo cáo</a></li>
+                    </ul>
+                </div>
+
+                <div class="main-content">
+                    <!-- Dashboard Tab -->
+                    <div id="dashboardTab" class="tab-content active">
+                        <h2>Dashboard</h2>
+                        <div class="stats-grid" id="statsGrid"></div>
+                        <div id="recentActivity"></div>
+                    </div>
+
+                    <!-- Classes Tab -->
+                    <div id="classesTab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Lớp học của tôi</h2>
+                            <button class="btn btn-primary" id="createClassBtn" style="display: none;">
+                                ➕ Tạo lớp mới
+                            </button>
+                        </div>
+                        <div id="classesList"></div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div id="attendanceTab" class="tab-content">
+                        <h2>Điểm danh</h2>
+                        <div id="attendanceContent"></div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="reportsTab" class="tab-content">
+                        <h2>Báo cáo thống kê</h2>
+                        <div id="reportsContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="createClassModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Tạo lớp học mới</h2>
+                <form id="createClassForm">
+                    <div class="form-group">
+                        <label>Tên lớp:</label>
+                        <input type="text" id="className" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mã lớp:</label>
+                        <input type="text" id="classCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Học kỳ:</label>
+                        <input type="text" id="semester" placeholder="VD: HK1">
+                    </div>
+                    <div class="form-group">
+                        <label>Năm học:</label>
+                        <input type="number" id="year" placeholder="VD: 2024">
+                    </div>
+                    <div class="form-group">
+                        <label>Mô tả:</label>
+                        <textarea id="description" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tạo lớp</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="generateQRModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Tạo mã QR điểm danh</h2>
+                <form id="generateQRForm">
+                    <input type="hidden" id="qrClassId" name="qrClassId">
+                    <div class="form-group">
+                        <label>Tên buổi học:</label>
+                        <input type="text" id="sessionName" name="sessionName" placeholder="VD: Buổi 1 - Giới thiệu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Thời gian bắt đầu:</label>
+                        <input type="datetime-local" id="startTime" name="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Thời gian kết thúc:</label>
+                        <input type="datetime-local" id="endTime" name="endTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Địa điểm:</label>
+                        <input type="text" id="location" name="location" placeholder="VD: Phòng A101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="useLocation"> Sử dụng vị trí GPS
+                        </label>
+                    </div>
+                    <div id="locationFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Vĩ độ:</label>
+                            <input type="text" id="latitude" name="latitude" placeholder="VD: 10.762622" 
+                                   pattern="[0-9.,]+" step="any">
+                        </div>
+                        <div class="form-group">
+                            <label>Kinh độ:</label>
+                            <input type="text" id="longitude" name="longitude" placeholder="VD: 106.660172"
+                                   pattern="[0-9.,]+" step="any">
+                        </div>
+                        <div class="form-group">
+                            <label>Bán kính cho phép: <span id="radiusValue">100</span>m</label>
+                            <input type="range" id="maxDistance" name="maxDistance" 
+                                   min="50" max="500" value="100" step="10"
+                                   oninput="document.getElementById('radiusValue').textContent = this.value"
+                                   style="width: 100%;">
+                            <small style="color: #666;">Kéo để điều chỉnh: 50m - 500m</small>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="gpsRequired" checked> 
+                                Bắt buộc GPS (sinh viên phải bật GPS để điểm danh)
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="getCurrentLocation">
+                            📍 Lấy vị trí hiện tại
+                        </button>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tạo mã QR</button>
+                </form>
+                <div id="qrCodeDisplay" style="display: none;">
+                    <hr>
+                    <h3>Mã QR đã tạo:</h3>
+                    <div class="qr-display">
+                        <img id="qrCodeImage" alt="QR Code">
+                        <p id="qrCodeInfo"></p>
+                        <button class="btn btn-secondary" id="downloadQR">📥 Tải xuống</button>
+                        <button class="btn btn-success" id="fullscreenQR">🔍 Phóng to toàn màn hình</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="scanQRModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Quét mã QR điểm danh</h2>
+                <div id="qrScanner" style="position: relative;">
+                    <video id="qrVideo" width="100%" autoplay style="display: none;"></video>
+                    <canvas id="qrCanvas" style="display: none;"></canvas>
+                    <div id="scanningMessage" style="display: none; text-align: center; padding: 100px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px;">
+                        <div style="font-size: 60px; margin-bottom: 20px;">📱</div>
+                        <h2 style="color: white; margin: 10px 0;">Đang tiến hành điểm danh...</h2>
+                        <p style="font-size: 18px; opacity: 0.9;">Vui lòng đợi trong giây lát</p>
+                        <div class="spinner" style="margin: 20px auto;"></div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-primary" id="startScan">📷 Bắt đầu quét</button>
+                    <button class="btn btn-danger" id="stopScan" style="display: none;">⏹ Dừng</button>
+                </div>
+                <div id="scanResult"></div>
+            </div>
+        </div>
+
+        <div id="classDetailModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>👥 Chi tiết lớp học</h2>
+                <div id="classDetailContent">
+                    <div id="classInfo"></div>
+                    <hr>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                        <h3>Danh sách sinh viên</h3>
+                        <button class="btn btn-primary" id="addStudentBtn">➕ Thêm sinh viên</button>
+                    </div>
+                    <div id="addStudentForm" style="display: none; background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <input type="text" id="searchStudent" placeholder="Tìm sinh viên theo tên hoặc MSSV..." style="width: 100%; padding: 10px; margin-bottom: 10px;">
+                        <div id="searchResults" style="max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                    <div id="studentsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen QR Modal -->
+        <div id="fullscreenQRModal" class="fullscreen-modal" style="display: none;">
+            <div class="fullscreen-content">
+                <button class="close-fullscreen" id="closeFullscreenQR">✕</button>
+                <div class="fullscreen-qr-container">
+                    <h1 class="fullscreen-title">Quét mã QR để điểm danh</h1>
+                    <img id="fullscreenQRImage" alt="QR Code" class="fullscreen-qr">
+                    <p id="fullscreenQRInfo" class="fullscreen-info"></p>
+                    <p class="fullscreen-hint">Nhấn ESC hoặc nút X để đóng</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
